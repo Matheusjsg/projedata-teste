@@ -22,7 +22,7 @@ src/main/java/org/projedta/
 
 ```bash
 # Clonar o repositório
-git clone <url-do-repositorio>
+git clone <https://github.com/Matheusjsg/projedata-teste.git>
 cd Projedata
 
 # Compilar
