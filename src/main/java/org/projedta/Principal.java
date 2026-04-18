@@ -31,6 +31,59 @@ import java.util.stream.Collectors;
  */
 public class Principal {
 
+    /** Remove da lista todos os funcionários com o nome fornecido. */
+    public static void removerPorNome(List<Funcionario> lista, String nome) {
+        lista.removeIf(f -> f.getNome().equals(nome));
+    }
+
+    /** Aplica um percentual de aumento sobre o salário de cada funcionário. */
+    public static void aplicarAumento(List<Funcionario> lista, BigDecimal percentual) {
+        BigDecimal fator = BigDecimal.ONE.add(percentual);
+        lista.forEach(f ->
+                f.setSalario(f.getSalario().multiply(fator).setScale(2, RoundingMode.HALF_UP))
+        );
+    }
+
+    /** Agrupa os funcionários por função. */
+    public static Map<String, List<Funcionario>> agruparPorFuncao(List<Funcionario> lista) {
+        return lista.stream().collect(Collectors.groupingBy(Funcionario::getFuncao));
+    }
+
+    /** Retorna funcionários cujo mês de nascimento esteja entre os meses informados. */
+    public static List<Funcionario> filtrarAniversariantes(List<Funcionario> lista, int... meses) {
+        Set<Integer> set = new HashSet<>();
+        for (int m : meses) set.add(m);
+        return lista.stream()
+                .filter(f -> set.contains(f.getDataNascimento().getMonthValue()))
+                .collect(Collectors.toList());
+    }
+
+    /** Retorna o funcionário mais velho (data de nascimento mais antiga). */
+    public static Funcionario funcionarioMaisVelho(List<Funcionario> lista) {
+        return lista.stream()
+                .min(Comparator.comparing(Pessoa::getDataNascimento))
+                .orElseThrow(() -> new NoSuchElementException("Lista vazia"));
+    }
+
+    /** Retorna uma nova lista ordenada alfabeticamente pelo nome. */
+    public static List<Funcionario> ordenarAlfabeticamente(List<Funcionario> lista) {
+        return lista.stream()
+                .sorted(Comparator.comparing(Pessoa::getNome))
+                .collect(Collectors.toList());
+    }
+
+    /** Soma os salários de todos os funcionários. */
+    public static BigDecimal totalSalarios(List<Funcionario> lista) {
+        return lista.stream()
+                .map(Funcionario::getSalario)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    /** Retorna quantos salários mínimos o funcionário recebe (escala 2, HALF_UP). */
+    public static BigDecimal multiplosSalarioMinimo(Funcionario f, BigDecimal salarioMinimo) {
+        return f.getSalario().divide(salarioMinimo, 2, RoundingMode.HALF_UP);
+    }
+
     /**
      * Ponto de entrada da aplicação.
      *
